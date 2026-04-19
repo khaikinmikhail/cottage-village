@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Панель управления — ВитаМаркет{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2 text-success"></i>Панель управления</h2>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <i class="bi bi-box-seam text-success fs-2 mb-2"></i>
+      <h3 class="fw-bold">{{ stats.products }}</h3>
+      <p class="text-muted mb-0">Товаров</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <i class="bi bi-receipt text-primary fs-2 mb-2"></i>
+      <h3 class="fw-bold">{{ stats.orders }}</h3>
+      <p class="text-muted mb-0">Заказов</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <i class="bi bi-people text-warning fs-2 mb-2"></i>
+      <h3 class="fw-bold">{{ stats.users }}</h3>
+      <p class="text-muted mb-0">Пользователей</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <i class="bi bi-currency-dollar text-danger fs-2 mb-2"></i>
+      <h3 class="fw-bold">{{ stats.revenue | int }} ₽</h3>
+      <p class="text-muted mb-0">Выручка</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent fw-bold">Последние заказы</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr><th>#</th><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr>
+          </thead>
+          <tbody>
+            {% for o in recent_orders %}
+            <tr>
+              <td>{{ o.id }}</td>
+              <td>{{ o.user.name }}</td>
+              <td class="text-success fw-bold">{{ o.total | int }} ₽</td>
+              <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+              <td class="text-muted small">{{ o.created_at.strftime('%d.%m.%Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">Заказов пока нет</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer text-end">
+        <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-success btn-sm">Все заказы</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent fw-bold">Навигация</div>
+      <div class="list-group list-group-flush">
+        <a href="{{ url_for('admin_products') }}" class="list-group-item list-group-item-action">
+          <i class="bi bi-box-seam me-2 text-success"></i>Товары
+        </a>
+        <a href="{{ url_for('admin_categories') }}" class="list-group-item list-group-item-action">
+          <i class="bi bi-tags me-2 text-success"></i>Категории
+        </a>
+        <a href="{{ url_for('admin_orders') }}" class="list-group-item list-group-item-action">
+          <i class="bi bi-receipt me-2 text-success"></i>Заказы
+        </a>
+        <a href="{{ url_for('catalog') }}" class="list-group-item list-group-item-action">
+          <i class="bi bi-shop me-2 text-success"></i>Открыть магазин
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

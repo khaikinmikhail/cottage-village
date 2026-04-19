@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Товары — Панель управления{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="bi bi-box-seam me-2"></i>Товары</h2>
+  <a href="{{ url_for('admin_product_add') }}" class="btn btn-success">
+    <i class="bi bi-plus-lg me-1"></i>Добавить товар
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th><th>Название</th><th>Категория</th>
+          <th>Цена</th><th>Остаток</th><th>Активен</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td class="text-muted">{{ p.id }}</td>
+          <td class="fw-semibold">{{ p.name }}</td>
+          <td><span class="badge bg-success-subtle text-success">{{ p.category.name }}</span></td>
+          <td class="text-success fw-bold">{{ p.price | int }} ₽</td>
+          <td>
+            {% if p.stock > 10 %}
+              <span class="text-success">{{ p.stock }}</span>
+            {% elif p.stock > 0 %}
+              <span class="text-warning">{{ p.stock }}</span>
+            {% else %}
+              <span class="text-danger">0</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if p.is_active %}
+              <i class="bi bi-check-circle-fill text-success"></i>
+            {% else %}
+              <i class="bi bi-x-circle-fill text-danger"></i>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('admin_product_edit', pid=p.id) }}" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-pencil"></i>
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Товаров нет</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы — ВитаМаркет{% endblock %}
+{% block content %}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-person-circle me-2"></i>Личный кабинет</h2>
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm p-3 text-center">
+      <i class="bi bi-person-circle text-success" style="font-size:4rem;"></i>
+      <h5 class="fw-bold mt-2">{{ current_user.name }}</h5>
+      <p class="text-muted small">{{ current_user.email }}</p>
+      <p class="text-muted small mb-0">С нами с {{ current_user.created_at.strftime('%d.%m.%Y') }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-9">
+    <h4 class="fw-bold mb-3">Мои заказы</h4>
+    {% if orders %}
+    {% set status_map = {'new': ('Новый', 'warning'), 'processing': ('В обработке', 'info'),
+                         'shipped': ('Отправлен', 'primary'), 'delivered': ('Доставлен', 'success'),
+                         'cancelled': ('Отменён', 'danger')} %}
+    {% for order in orders %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <span class="fw-bold">Заказ №{{ order.id }}</span>
+        <div>
+          {% set s = status_map.get(order.status, (order.status, 'secondary')) %}
+          <span class="badge bg-{{ s[1] }}-subtle text-{{ s[1] }} me-2">{{ s[0] }}</span>
+          <span class="text-muted small">{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        {% for item in order.items %}
+        <div class="d-flex justify-content-between small mb-1">
+          <span>{{ item.product.name }}</span>
+          <span class="text-muted">{{ item.quantity }} шт. × {{ item.price | int }} ₽</span>
+        </div>
+        {% endfor %}
+        <hr class="my-2">
+        <div class="d-flex justify-content-between">
+          <span class="text-muted small"><i class="bi bi-geo-alt me-1"></i>{{ order.address }}</span>
+          <span class="fw-bold text-success">{{ order.total | int }} ₽</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="text-center py-4 text-muted">
+      <i class="bi bi-receipt fs-1 d-block mb-3"></i>
+      <p>Заказов пока нет</p>
+      <a href="{{ url_for('catalog') }}" class="btn btn-success">Перейти в каталог</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

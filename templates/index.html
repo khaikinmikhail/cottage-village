@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}ВитаМаркет — Витамины и БАДы с доставкой{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<div class="hero-section rounded-4 mb-5 text-white text-center py-5"
+     style="background: linear-gradient(135deg, #1a7a3c 0%, #2d9b5a 50%, #52b788 100%);">
+  <div class="py-3">
+    <h1 class="display-4 fw-bold">Витамины и БАДы</h1>
+    <p class="lead mb-4">Натуральные добавки для здоровья, энергии и долголетия.<br>Только проверенные производители.</p>
+    <a href="{{ url_for('catalog') }}" class="btn btn-light btn-lg fw-semibold px-4">
+      <i class="bi bi-grid me-2"></i>Перейти в каталог
+    </a>
+  </div>
+</div>
+
+<!-- Benefits -->
+<div class="row g-4 mb-5 text-center">
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm h-100 p-3">
+      <i class="bi bi-patch-check-fill text-success fs-2 mb-2"></i>
+      <h6 class="fw-bold">Сертификация</h6>
+      <p class="text-muted small mb-0">Все товары имеют сертификаты качества</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm h-100 p-3">
+      <i class="bi bi-truck text-success fs-2 mb-2"></i>
+      <h6 class="fw-bold">Быстрая доставка</h6>
+      <p class="text-muted small mb-0">Доставка по России от 1 дня</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm h-100 p-3">
+      <i class="bi bi-shield-fill-check text-success fs-2 mb-2"></i>
+      <h6 class="fw-bold">Оригиналы</h6>
+      <p class="text-muted small mb-0">Только оригинальная продукция</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm h-100 p-3">
+      <i class="bi bi-headset text-success fs-2 mb-2"></i>
+      <h6 class="fw-bold">Консультация</h6>
+      <p class="text-muted small mb-0">Бесплатная консультация нутрициолога</p>
+    </div>
+  </div>
+</div>
+
+<!-- Categories -->
+<h2 class="fw-bold mb-4">Категории</h2>
+<div class="row g-3 mb-5">
+  {% set icons = {'vitamins': 'bi-sun', 'omega3': 'bi-droplet', 'sport': 'bi-lightning', 'immunity': 'bi-shield-plus', 'beauty': 'bi-stars'} %}
+  {% set colors = {'vitamins': 'warning', 'omega3': 'info', 'sport': 'danger', 'immunity': 'success', 'beauty': 'purple'} %}
+  {% for cat in categories %}
+  <div class="col-6 col-md-4 col-lg-2-4">
+    <a href="{{ url_for('catalog', slug=cat.slug) }}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm text-center p-3 h-100 category-card">
+        <i class="bi {{ icons.get(cat.slug, 'bi-capsule') }} text-success fs-1 mb-2"></i>
+        <h6 class="fw-bold mb-1">{{ cat.name }}</h6>
+        <p class="text-muted small mb-0">{{ cat.description }}</p>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Featured Products -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">Новинки</h2>
+  <a href="{{ url_for('catalog') }}" class="btn btn-outline-success btn-sm">Все товары <i class="bi bi-arrow-right"></i></a>
+</div>
+<div class="row g-4">
+  {% for p in featured %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card border-0 shadow-sm h-100 product-card">
+      <div class="card-img-top product-img-placeholder d-flex align-items-center justify-content-center bg-light">
+        {% if p.image_url %}
+          <img src="{{ p.image_url }}" alt="{{ p.name }}" class="img-fluid">
+        {% else %}
+          <i class="bi bi-capsule-pill text-success" style="font-size: 3rem;"></i>
+        {% endif %}
+      </div>
+      <div class="card-body d-flex flex-column">
+        <p class="text-muted small mb-1">{{ p.category.name }}</p>
+        <h6 class="card-title fw-bold">{{ p.name }}</h6>
+        <p class="card-text text-muted small flex-grow-1">{{ p.description[:80] }}...</p>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <span class="fs-5 fw-bold text-success">{{ p.price | int }} ₽</span>
+          <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn btn-success btn-sm">
+              <i class="bi bi-cart-plus"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа — ВитаМаркет{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2 class="fw-bold mb-4"><i class="bi bi-credit-card me-2"></i>Оформление заказа</h2>
+
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Данные для доставки</h5>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Адрес доставки *</label>
+            <input type="text" name="address" class="form-control" required
+                   placeholder="Город, улица, дом, квартира">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Телефон *</label>
+            <input type="tel" name="phone" class="form-control" required
+                   placeholder="+7 (___) ___-__-__">
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Комментарий к заказу</label>
+            <textarea name="comment" class="form-control" rows="2"
+                      placeholder="Удобное время доставки, пожелания..."></textarea>
+          </div>
+
+          <div class="p-3 bg-light rounded-3 mb-4">
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Товаров в заказе:</span>
+              <span>{{ cart_count() }} шт.</span>
+            </div>
+            <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
+              <span>Итого:</span>
+              <span class="text-success">{{ cart_total() | int }} ₽</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 btn-lg">
+            <i class="bi bi-check-circle me-2"></i>Подтвердить заказ
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — ВитаМаркет{% endblock %}
+{% block content %}
+
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-success">Главная</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('catalog') }}" class="text-success">Каталог</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('catalog', slug=product.category.slug) }}" class="text-success">{{ product.category.name }}</a></li>
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-5 mb-5">
+  <div class="col-md-5">
+    <div class="product-img-lg d-flex align-items-center justify-content-center bg-light rounded-4 shadow-sm"
+         style="height: 350px;">
+      {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="img-fluid rounded-4">
+      {% else %}
+        <i class="bi bi-capsule-pill text-success" style="font-size: 6rem;"></i>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-7">
+    <span class="badge bg-success-subtle text-success mb-2">{{ product.category.name }}</span>
+    <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+    <p class="text-muted mb-4">{{ product.description }}</p>
+
+    {% if product.composition %}
+    <div class="mb-3">
+      <h6 class="fw-bold"><i class="bi bi-list-ul me-2 text-success"></i>Состав</h6>
+      <p class="text-muted">{{ product.composition }}</p>
+    </div>
+    {% endif %}
+
+    {% if product.dosage %}
+    <div class="mb-4">
+      <h6 class="fw-bold"><i class="bi bi-clock me-2 text-success"></i>Способ применения</h6>
+      <p class="text-muted">{{ product.dosage }}</p>
+    </div>
+    {% endif %}
+
+    <div class="d-flex align-items-center gap-4 mb-4">
+      <span class="display-6 fw-bold text-success">{{ product.price | int }} ₽</span>
+      <span class="text-muted small">
+        {% if product.stock > 0 %}
+          <i class="bi bi-check-circle text-success me-1"></i>В наличии ({{ product.stock }} шт.)
+        {% else %}
+          <i class="bi bi-x-circle text-danger me-1"></i>Нет в наличии
+        {% endif %}
+      </span>
+    </div>
+
+    {% if product.stock > 0 %}
+    <form method="post" action="{{ url_for('cart_add', product_id=product.id) }}" class="d-flex gap-3">
+      <div class="input-group" style="width: 130px;">
+        <button type="button" class="btn btn-outline-secondary" onclick="changeQty(-1)">-</button>
+        <input type="number" name="qty" id="qty" class="form-control text-center" value="1" min="1" max="{{ product.stock }}">
+        <button type="button" class="btn btn-outline-secondary" onclick="changeQty(1)">+</button>
+      </div>
+      <button type="submit" class="btn btn-success btn-lg px-4">
+        <i class="bi bi-cart-plus me-2"></i>В корзину
+      </button>
+    </form>
+    {% endif %}
+
+    <div class="mt-4 p-3 bg-light rounded-3 small text-muted">
+      <i class="bi bi-info-circle me-1"></i>
+      БАД. Не является лекарственным средством. Перед применением проконсультируйтесь со специалистом.
+    </div>
+  </div>
+</div>
+
+{% if related %}
+<h4 class="fw-bold mb-4">Похожие товары</h4>
+<div class="row g-4">
+  {% for p in related %}
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm h-100 product-card">
+      <a href="{{ url_for('product', product_id=p.id) }}" class="text-decoration-none">
+        <div class="product-img-placeholder d-flex align-items-center justify-content-center bg-light">
+          <i class="bi bi-capsule-pill text-success" style="font-size: 2.5rem;"></i>
+        </div>
+      </a>
+      <div class="card-body">
+        <h6 class="fw-bold"><a href="{{ url_for('product', product_id=p.id) }}" class="text-dark text-decoration-none">{{ p.name }}</a></h6>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-success">{{ p.price | int }} ₽</span>
+          <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn btn-outline-success btn-sm"><i class="bi bi-cart-plus"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<script>
+function changeQty(delta) {
+  const input = document.getElementById('qty');
+  const val = parseInt(input.value) + delta;
+  const max = parseInt(input.max);
+  if (val >= 1 && val <= max) input.value = val;
+}
+</script>
+{% endblock %}
