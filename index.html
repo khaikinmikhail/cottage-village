@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Коттеджный посёлок «Сосновый Берег» — загородная жизнь в 30 минутах от города. Продажа домов и участков под ключ.">
+    <title>Сосновый Берег — коттеджный посёлок премиум-класса</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header" id="header">
+    <div class="container header__inner">
+        <a href="#top" class="logo">
+            <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                <path d="M20 4 L34 18 V34 H24 V24 H16 V34 H6 V18 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M10 14 L20 4 L30 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Сосновый&nbsp;Берег</span>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="#about">О посёлке</a>
+            <a href="#houses">Дома</a>
+            <a href="#infrastructure">Инфраструктура</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#plan">Генплан</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <a href="#contact" class="btn btn--primary header__cta">Получить каталог</a>
+        <button class="burger" id="burger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" id="top">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+        <span class="eyebrow">Коттеджный посёлок • 2026 год сдачи</span>
+        <h1>Жизнь у&nbsp;леса <br>в&nbsp;30&nbsp;минутах от&nbsp;центра</h1>
+        <p class="hero__lead">84 дома на&nbsp;берегу соснового бора. Газ, свет, асфальт, охрана&nbsp;— уже на&nbsp;участке. Первые дома сдаём весной.</p>
+        <div class="hero__cta">
+            <a href="#houses" class="btn btn--primary">Смотреть дома</a>
+            <a href="#contact" class="btn btn--ghost">Записаться на показ</a>
+        </div>
+        <div class="hero__stats">
+            <div><strong>от 8,9 млн ₽</strong><span>дом под ключ</span></div>
+            <div><strong>12 соток</strong><span>средний участок</span></div>
+            <div><strong>26 км</strong><span>до центра города</span></div>
+            <div><strong>0% ставка</strong><span>рассрочка 24 мес.</span></div>
+        </div>
+    </div>
+    <a href="#about" class="hero__scroll" aria-label="Вниз">
+        <span></span>
+    </a>
+</section>
+
+<section class="section" id="about">
+    <div class="container grid-2">
+        <div class="reveal">
+            <span class="eyebrow">О посёлке</span>
+            <h2>Спокойствие, которое слышно</h2>
+            <p class="lead">«Сосновый Берег»&nbsp;— камерный посёлок на&nbsp;18&nbsp;гектарах соснового леса, у&nbsp;излучины реки. Мы не&nbsp;рубим деревья&nbsp;— мы строим между ними.</p>
+            <p>Единая архитектурная концепция, подземные коммуникации, скрытые парковки для гостей и&nbsp;собственный пляж. Никаких заборов выше 1,2&nbsp;метра и&nbsp;никакого сайдинга&nbsp;— только натуральные материалы.</p>
+            <ul class="ticks">
+                <li>Статус ИЖС, прописка и&nbsp;школьные автобусы</li>
+                <li>Центральный газ, электричество 15&nbsp;кВт, оптоволокно</li>
+                <li>Асфальтированные улицы и&nbsp;ливневая канализация</li>
+                <li>Охрана, видеонаблюдение и&nbsp;один въезд</li>
+            </ul>
+        </div>
+        <div class="about__image reveal"></div>
+    </div>
+</section>
+
+<section class="section section--dark" id="houses">
+    <div class="container">
+        <div class="section__head">
+            <span class="eyebrow">Каталог</span>
+            <h2>Шесть проектов&nbsp;— одно настроение</h2>
+            <p>Готовые дома от&nbsp;120 до&nbsp;290&nbsp;м². Можно купить коробку, а&nbsp;можно&nbsp;— полностью под&nbsp;ключ с&nbsp;мебелью.</p>
+        </div>
+
+        <div class="cards">
+            <article class="card reveal">
+                <div class="card__image card__image--1"></div>
+                <div class="card__body">
+                    <div class="card__tag">Бестселлер</div>
+                    <h3>Скандинавия&nbsp;S</h3>
+                    <div class="card__specs">
+                        <span>120 м²</span><span>2 спальни</span><span>8 соток</span>
+                    </div>
+                    <p>Компактный дом с&nbsp;панорамным остеклением, террасой и&nbsp;мансардой. Идеален для молодой семьи.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 8,9 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__image card__image--2"></div>
+                <div class="card__body">
+                    <h3>Барнхаус&nbsp;M</h3>
+                    <div class="card__specs">
+                        <span>165 м²</span><span>3 спальни</span><span>10 соток</span>
+                    </div>
+                    <p>Двускатная крыша, чёрный фасад, дуб внутри. Второй свет в&nbsp;гостиной и&nbsp;камин.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 12,4 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__image card__image--3"></div>
+                <div class="card__body">
+                    <div class="card__tag card__tag--accent">Новинка</div>
+                    <h3>Шале&nbsp;L</h3>
+                    <div class="card__specs">
+                        <span>210 м²</span><span>4 спальни</span><span>14 соток</span>
+                    </div>
+                    <p>Камень, брус, медная кровля. Сауна, винный погреб и&nbsp;гараж на&nbsp;два авто в&nbsp;комплектации.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 17,9 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__image card__image--4"></div>
+                <div class="card__body">
+                    <h3>Модерн&nbsp;XL</h3>
+                    <div class="card__specs">
+                        <span>290 м²</span><span>5 спален</span><span>18 соток</span>
+                    </div>
+                    <p>Прямые линии, бетон и&nbsp;стекло. Бассейн, домашний кинотеатр, отдельный гостевой флигель.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 26,5 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__image card__image--5"></div>
+                <div class="card__body">
+                    <h3>Участок без&nbsp;подряда</h3>
+                    <div class="card__specs">
+                        <span>от 8 соток</span><span>газ на участке</span><span>ИЖС</span>
+                    </div>
+                    <p>Ровный участок с&nbsp;подведёнными коммуникациями. Стройте любой проект, согласованный архбюро.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 2,6 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__image card__image--6"></div>
+                <div class="card__body">
+                    <div class="card__tag card__tag--accent">–7%</div>
+                    <h3>Таунхаус «Берег»</h3>
+                    <div class="card__specs">
+                        <span>140 м²</span><span>3 спальни</span><span>2,5 сотки</span>
+                    </div>
+                    <p>Компактный формат на&nbsp;первой линии. Свой вход, терраса, вид на&nbsp;воду.</p>
+                    <div class="card__foot">
+                        <div class="price"><small>от</small> 9,7 млн&nbsp;₽</div>
+                        <a href="#contact" class="btn btn--primary btn--sm">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="infrastructure">
+    <div class="container">
+        <div class="section__head">
+            <span class="eyebrow">Инфраструктура</span>
+            <h2>Всё для жизни&nbsp;— внутри посёлка</h2>
+        </div>
+        <div class="features">
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><path d="M4 28h24M8 28V14l8-8 8 8v14M12 28v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Клубный дом</h3>
+                <p>Ресторан, коворкинг, кинозал и&nbsp;лаунж с&nbsp;камином для резидентов.</p>
+            </div>
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 16h20M16 6c3 3 3 17 0 20M16 6c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Собственный пляж</h3>
+                <p>200&nbsp;метров песчаного берега, пирс, лодочная станция и&nbsp;сапы.</p>
+            </div>
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><path d="M4 22c4-6 8-6 12 0s8 6 12 0M6 10l4 4 4-4 4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>СПА и бассейн</h3>
+                <p>25-метровый бассейн, хамам, соляная комната и&nbsp;массажные кабинеты.</p>
+            </div>
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><path d="M6 26V10l10-6 10 6v16M12 26v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="14" r="2" fill="currentColor"/></svg>
+                <h3>Детский сад</h3>
+                <p>Лицензированный садик Монтессори на&nbsp;60&nbsp;мест прямо в&nbsp;посёлке.</p>
+            </div>
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><path d="M4 20l8-12 6 8 4-6 6 10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Парк и&nbsp;экотропы</h3>
+                <p>4&nbsp;км маршрутов между соснами, площадки для йоги, велодорожки.</p>
+            </div>
+            <div class="feature reveal">
+                <svg viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="2" fill="currentColor"/><circle cx="22" cy="24" r="2" fill="currentColor"/><path d="M8 10V6h16v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Охрана 24/7</h3>
+                <p>Единый КПП, патруль, видеонаблюдение и&nbsp;тревожная кнопка в&nbsp;каждом доме.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--muted" id="gallery">
+    <div class="container">
+        <div class="section__head">
+            <span class="eyebrow">Галерея</span>
+            <h2>Как здесь живётся</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery__item gallery__item--tall reveal" data-img="1"></div>
+            <div class="gallery__item reveal" data-img="2"></div>
+            <div class="gallery__item reveal" data-img="3"></div>
+            <div class="gallery__item gallery__item--wide reveal" data-img="4"></div>
+            <div class="gallery__item reveal" data-img="5"></div>
+            <div class="gallery__item reveal" data-img="6"></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="plan">
+    <div class="container grid-2 grid-2--reverse">
+        <div class="plan__image reveal"></div>
+        <div class="reveal">
+            <span class="eyebrow">Генплан</span>
+            <h2>84&nbsp;участка. Осталось&nbsp;19.</h2>
+            <p class="lead">Три очереди строительства. Первая&nbsp;— с&nbsp;видом на&nbsp;лес, вторая&nbsp;— на&nbsp;воду, третья&nbsp;— у&nbsp;клубного дома.</p>
+            <div class="plan__legend">
+                <div><span class="dot dot--sold"></span> Продано&nbsp;— 65</div>
+                <div><span class="dot dot--free"></span> Свободно&nbsp;— 19</div>
+                <div><span class="dot dot--reserved"></span> Бронь&nbsp;— 0</div>
+            </div>
+            <a href="#contact" class="btn btn--primary">Запросить актуальный статус</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark" id="faq">
+    <div class="container">
+        <div class="section__head">
+            <span class="eyebrow">Вопросы</span>
+            <h2>О чём спрашивают чаще всего</h2>
+        </div>
+        <div class="faq">
+            <details class="faq__item">
+                <summary>Можно ли получить ипотеку?</summary>
+                <p>Да, мы аккредитованы в&nbsp;Сбере, ВТБ, Альфа-Банке и&nbsp;Дом.РФ. Работает льготная «Семейная» под&nbsp;6%, ИТ-ипотека под&nbsp;5% и&nbsp;сельская под&nbsp;3%.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Какой статус у&nbsp;земли и&nbsp;можно&nbsp;ли прописаться?</summary>
+                <p>Земля — ИЖС, прописка оформляется сразу после регистрации права собственности.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Когда сдаются дома первой очереди?</summary>
+                <p>Первые 24 дома сдаём весной 2026&nbsp;года. Вторая очередь&nbsp;— осень 2026-го, третья&nbsp;— лето 2027-го.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Есть&nbsp;ли школа и&nbsp;поликлиника рядом?</summary>
+                <p>В 4&nbsp;км — современная школа и&nbsp;детская поликлиника. Школьный автобус курсирует от&nbsp;КПП посёлка.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Сколько стоит обслуживание?</summary>
+                <p>Эксплуатация&nbsp;— 6&nbsp;500&nbsp;₽ в&nbsp;месяц с&nbsp;дома. Сюда входит охрана, уборка дорог, вывоз мусора, освещение и&nbsp;обслуживание зон общего пользования.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="section cta" id="contact">
+    <div class="container cta__inner">
+        <div>
+            <span class="eyebrow eyebrow--light">Заявка</span>
+            <h2>Приезжайте посмотреть</h2>
+            <p class="lead">Оставьте номер&nbsp;— менеджер свяжется в&nbsp;течение 15&nbsp;минут, пришлёт каталог и&nbsp;подберёт удобное время для показа. Привезём и&nbsp;отвезём бесплатно.</p>
+            <ul class="contact__list">
+                <li><strong>+7&nbsp;(495)&nbsp;120-45-67</strong><span>ежедневно 9:00–21:00</span></li>
+                <li><strong>hello@sosnoviy-bereg.ru</strong><span>ответим в&nbsp;течение часа</span></li>
+                <li><strong>Московская обл., Истринский р-н</strong><span>26&nbsp;км по&nbsp;Новорижскому шоссе</span></li>
+            </ul>
+        </div>
+        <form class="form" id="form" novalidate>
+            <div class="form__row">
+                <label>
+                    <span>Ваше имя</span>
+                    <input type="text" name="name" required placeholder="Как к вам обращаться">
+                </label>
+            </div>
+            <div class="form__row">
+                <label>
+                    <span>Телефон</span>
+                    <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+                </label>
+            </div>
+            <div class="form__row">
+                <label>
+                    <span>Что интересует</span>
+                    <select name="interest">
+                        <option>Дом под ключ</option>
+                        <option>Участок без подряда</option>
+                        <option>Таунхаус</option>
+                        <option>Показ посёлка</option>
+                    </select>
+                </label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--wide">Отправить заявку</button>
+            <p class="form__note">Нажимая кнопку, вы соглашаетесь с&nbsp;политикой обработки персональных данных.</p>
+            <div class="form__success" id="formSuccess">
+                Спасибо! Мы свяжемся с&nbsp;вами в&nbsp;ближайшие 15&nbsp;минут.
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__brand">
+            <div class="logo logo--light">
+                <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+                    <path d="M20 4 L34 18 V34 H24 V24 H16 V34 H6 V18 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M10 14 L20 4 L30 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span>Сосновый Берег</span>
+            </div>
+            <p>Коттеджный посёлок премиум-класса в&nbsp;Подмосковье. Застройщик «Берег Девелопмент», лицензия №&nbsp;77-001234.</p>
+        </div>
+        <div class="footer__cols">
+            <div>
+                <h4>Разделы</h4>
+                <a href="#about">О посёлке</a>
+                <a href="#houses">Дома</a>
+                <a href="#infrastructure">Инфраструктура</a>
+                <a href="#plan">Генплан</a>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <a href="tel:+74951204567">+7 (495) 120-45-67</a>
+                <a href="mailto:hello@sosnoviy-bereg.ru">hello@sosnoviy-bereg.ru</a>
+                <span>ежедневно 9:00–21:00</span>
+            </div>
+            <div>
+                <h4>Мы в соцсетях</h4>
+                <a href="#">Telegram</a>
+                <a href="#">ВКонтакте</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 Сосновый Берег. Все права защищены.</span>
+        <a href="#">Политика конфиденциальности</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
