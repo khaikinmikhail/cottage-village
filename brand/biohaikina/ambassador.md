@@ -49,12 +49,26 @@ clinical luxury aesthetic, fashion editorial.
 - Background: warm off-white / sand instead of pure white, to match brand palette.
 - Frame: lock middle-shot 9:16 with headroom for typography overlay.
 
-## B-roll prompt (microbiome / cells)
+## B-roll — microbiome / cells
+
+### Reference render — v1
+
+- Model: `z_image` (Higgsfield)
+- Job ID: `a38165e0-8068-4d8f-9e59-44581847eb91`
+- Aspect ratio: 9:16 (1152x2048)
+- URL: https://d8j0ntlcm91z4.cloudfront.net/user_3CAzZ80vQWaa1tAcnKN0UMRiqvJ/hf_20260509_193316_a38165e0-8068-4d8f-9e59-44581847eb91.png
+
+### Prompt
 
 ```
-Macro shot of glowing microscopic cells, abstract biology, minimalistic
-medical aesthetic, monochrome grey with a single bright red accent,
-cinematic lighting, 8k --ar 9:16
+Extreme macro shot of glowing microscopic cells and microbiome structures,
+abstract biology aesthetic. Translucent organic spheres, soft bokeh, subtle
+filaments and biological strands in foreground. Minimalistic medical
+aesthetic, monochrome dark grey to charcoal palette with deep blacks,
+single bright red accent dot like a pulsing marker. Cinematic lighting,
+scientific photography, high contrast, ultra detailed, 8k, depth of field,
+editorial look for premium biohacking brand. Mood: clinical, mysterious,
+premium.
 ```
 
 ## Production stack
